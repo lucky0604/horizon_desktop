@@ -1,0 +1,219 @@
+{
+  "characters": [
+    {
+      "id": "char_001",
+      "name": "测试法师",
+      "realm": "艾泽拉斯",
+      "level": 80,
+      "class": "mage",
+      "race": "human",
+      "gender": "male",
+      "guild": "测试公会",
+      "avatar": "assets/images/avatars/mage_human_male.png",
+      "last_login": "2024-01-15T14:30:00Z",
+      "is_main": true,
+      "item_level": 450,
+      "specialization": {
+        "active": "fire",
+        "name": "火焰",
+        "icon": "assets/icons/spec_mage_fire.png"
+      },
+      "stats": {
+        "intellect": 12500,
+        "stamina": 8200,
+        "critical_strike": 2800,
+        "haste": 3200,
+        "mastery": 2400,
+        "versatility": 1800
+      },
+      "equipment": [
+        {
+          "slot": "head",
+          "item_id": 12345,
+          "name": "测试头盔",
+          "item_level": 463,
+          "quality": "epic",
+          "icon": "assets/icons/items/head_001.png"
+        },
+        {
+          "slot": "neck",
+          "item_id": 12346,
+          "name": "测试项链",
+          "item_level": 457,
+          "quality": "epic",
+          "icon": "assets/icons/items/neck_001.png"
+        },
+        {
+          "slot": "shoulder",
+          "item_id": 12347,
+          "name": "测试肩甲",
+          "item_level": 460,
+          "quality": "epic",
+          "icon": "assets/icons/items/shoulder_001.png"
+        },
+        {
+          "slot": "chest",
+          "item_id": 12348,
+          "name": "测试胸甲",
+          "item_level": 463,
+          "quality": "epic",
+          "icon": "assets/icons/items/chest_001.png"
+        },
+        {
+          "slot": "waist",
+          "item_id": 12349,
+          "name": "测试腰带",
+          "item_level": 447,
+          "quality": "rare",
+          "icon": "assets/icons/items/waist_001.png"
+        },
+        {
+          "slot": "legs",
+          "item_id": 12350,
+          "name": "测试护腿",
+          "item_level": 460,
+          "quality": "epic",
+          "icon": "assets/icons/items/legs_001.png"
+        },
+        {
+          "slot": "feet",
+          "item_id": 12351,
+          "name": "测试靴子",
+          "item_level": 454,
+          "quality": "epic",
+          "icon": "assets/icons/items/feet_001.png"
+        },
+        {
+          "slot": "wrists",
+          "item_id": 12352,
+          "name": "测试护腕",
+          "item_level": 447,
+          "quality": "rare",
+          "icon": "assets/icons/items/wrists_001.png"
+        },
+        {
+          "slot": "hands",
+          "item_id": 12353,
+          "name": "测试手套",
+          "item_level": 460,
+          "quality": "epic",
+          "icon": "assets/icons/items/hands_001.png"
+        },
+        {
+          "slot": "finger1",
+          "item_id": 12354,
+          "name": "测试戒指1",
+          "item_level": 454,
+          "quality": "epic",
+          "icon": "assets/icons/items/finger_001.png"
+        },
+        {
+          "slot": "finger2",
+          "item_id": 12355,
+          "name": "测试戒指2",
+          "item_level": 447,
+          "quality": "rare",
+          "icon": "assets/icons/items/finger_002.png"
+        },
+        {
+          "slot": "trinket1",
+          "item_id": 12356,
+          "name": "测试饰品1",
+          "item_level": 463,
+          "quality": "epic",
+          "icon": "assets/icons/items/trinket_001.png"
+        },
+        {
+          "slot": "trinket2",
+          "item_id": 12357,
+          "name": "测试饰品2",
+          "item_level": 457,
+          "quality": "epic",
+          "icon": "assets/icons/items/trinket_002.png"
+        },
+        {
+          "slot": "back",
+          "item_id": 12358,
+          "name": "测试斗篷",
+          "item_level": 454,
+          "quality": "epic",
+          "icon": "assets/icons/items/back_001.png"
+        },
+        {
+          "slot": "main_hand",
+          "item_id": 12359,
+          "name": "测试法杖",
+          "item_level": 466,
+          "quality": "epic",
+          "icon": "assets/icons/items/staff_001.png"
+        }
+      ],
+      "talents": {
+        "class_talents": [
+          {
+            "id": "talent_001",
+            "name": "奥术智慧",
+            "rank": 1,
+            "max_rank": 1,
+            "icon": "assets/icons/talents/arcane_intellect.png"
+          },
+          {
+            "id": "talent_002",
+            "name": "法术反制",
+            "rank": 1,
+            "max_rank": 1,
+            "icon": "assets/icons/talents/counterspell.png"
+          }
+        ],
+        "spec_talents": [
+          {
+            "id": "spec_talent_001",
+            "name": "火球术精通",
+            "rank": 2,
+            "max_rank": 2,
+            "icon": "assets/icons/talents/fireball_mastery.png"
+          },
+          {
+            "id": "spec_talent_002",
+            "name": "燃烧",
+            "rank": 1,
+            "max_rank": 1,
+            "icon": "assets/icons/talents/combustion.png"
+          }
+        ]
+      }
+    },
+    {
+      "id": "char_002",
+      "name": "测试战士",
+      "realm": "艾泽拉斯",
+      "level": 78,
+      "class": "warrior",
+      "race": "orc",
+      "gender": "male",
+      "guild": null,
+      "avatar": "assets/images/avatars/warrior_orc_male.png",
+      "last_login": "2024-01-14T10:15:00Z",
+      "is_main": false,
+      "item_level": 435,
+      "specialization": {
+        "active": "fury",
+        "name": "狂怒",
+        "icon": "assets/icons/spec_warrior_fury.png"
+      },
+      "stats": {
+        "strength": 11800,
+        "stamina": 9200,
+        "critical_strike": 2600,
+        "haste": 2800,
+        "mastery": 3200,
+        "versatility": 2100
+      },
+      "equipment": [],
+      "talents": {
+        "class_talents": [],
+        "spec_talents": []
+      }
+    }
+  ]
+} 

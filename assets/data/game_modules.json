@@ -1,0 +1,47 @@
+{
+  "game_modules": [
+    {
+      "id": "wow",
+      "name": "魔兽世界",
+      "icon": "assets/icons/wow_icon.png",
+      "enabled": true,
+      "order": 1,
+      "description": "魔兽世界游戏工具",
+      "version": "10.2.0",
+      "features": [
+        "character_management",
+        "dps_simulation",
+        "equipment_analysis",
+        "talent_optimization"
+      ]
+    },
+    {
+      "id": "ff14",
+      "name": "最终幻想XIV",
+      "icon": "assets/icons/ff14_icon.png",
+      "enabled": false,
+      "order": 2,
+      "description": "最终幻想XIV游戏工具",
+      "version": "6.5",
+      "features": [
+        "character_management",
+        "rotation_analysis",
+        "gear_optimization"
+      ]
+    },
+    {
+      "id": "diablo4",
+      "name": "暗黑破坏神4",
+      "icon": "assets/icons/diablo4_icon.png",
+      "enabled": false,
+      "order": 3,
+      "description": "暗黑破坏神4游戏工具",
+      "version": "1.2.0",
+      "features": [
+        "build_planner",
+        "item_analysis",
+        "season_tracking"
+      ]
+    }
+  ]
+} 

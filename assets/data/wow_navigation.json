@@ -1,0 +1,49 @@
+{
+  "navigation_items": [
+    {
+      "id": "character_management",
+      "title": "角色管理",
+      "icon": "person",
+      "route": "/wow/characters",
+      "enabled": true,
+      "order": 1,
+      "description": "管理和添加魔兽世界角色"
+    },
+    {
+      "id": "character_info",
+      "title": "角色信息",
+      "icon": "info",
+      "route": "/wow/character-info",
+      "enabled": true,
+      "order": 2,
+      "description": "查看角色详细信息和装备"
+    },
+    {
+      "id": "dps_simulation",
+      "title": "DPS模拟",
+      "icon": "flash_on",
+      "route": "/wow/dps-simulation",
+      "enabled": true,
+      "order": 3,
+      "description": "进行DPS模拟和分析"
+    },
+    {
+      "id": "simulation_history",
+      "title": "模拟历史",
+      "icon": "history",
+      "route": "/wow/simulation-history",
+      "enabled": true,
+      "order": 4,
+      "description": "查看历史模拟记录"
+    },
+    {
+      "id": "settings",
+      "title": "设置",
+      "icon": "settings",
+      "route": "/wow/settings",
+      "enabled": true,
+      "order": 5,
+      "description": "模块设置和配置"
+    }
+  ]
+} 
