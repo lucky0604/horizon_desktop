@@ -5,7 +5,7 @@ class AppConstants {
   static const String appVersion = '1.0.0';
   
   // 布局尺寸
-  static const double sidebarCollapsedWidth = 60.0;
+  static const double sidebarCollapsedWidth = 80.0;
   static const double sidebarExpandedWidth = 200.0;
   static const double navigationWidth = 240.0;
   static const double minContentWidth = 600.0;

@@ -81,27 +81,61 @@ class _SidebarState extends ConsumerState<Sidebar> {
           ),
         ],
       ),
-      child: Container(
-        decoration: BoxDecoration(
-          color: AppColors.textPrimary.withOpacity(0.1),
-          borderRadius: BorderRadius.circular(AppConstants.radiusMedium),
-          border: Border.all(
-            color: AppColors.textPrimary.withOpacity(0.2),
-            width: 1,
-          ),
-        ),
-        child: IconButton(
-          onPressed: widget.onToggle,
-          icon: AnimatedRotation(
-            turns: widget.isExpanded ? 0.5 : 0,
-            duration: AppConstants.animationMedium,
-            child: Icon(
-              Icons.menu,
-              color: AppColors.textPrimary,
-            ),
-          ),
-          tooltip: widget.isExpanded ? 'Collapse Sidebar' : 'Expand Sidebar',
-        ),
+      child: AnimatedSwitcher(
+        duration: AppConstants.animationMedium,
+        transitionBuilder: (child, animation) {
+          return ScaleTransition(
+            scale: animation,
+            child: child,
+          );
+        },
+        child: widget.isExpanded
+            ? Container(
+                key: const ValueKey('expanded'),
+                decoration: BoxDecoration(
+                  color: AppColors.textPrimary.withOpacity(0.1),
+                  borderRadius: BorderRadius.circular(AppConstants.radiusMedium),
+                  border: Border.all(
+                    color: AppColors.textPrimary.withOpacity(0.2),
+                    width: 1,
+                  ),
+                ),
+                child: IconButton(
+                  onPressed: widget.onToggle,
+                  icon: AnimatedRotation(
+                    turns: widget.isExpanded ? 0.5 : 0,
+                    duration: AppConstants.animationMedium,
+                    child: Icon(
+                      Icons.menu,
+                      color: AppColors.textPrimary,
+                    ),
+                  ),
+                  tooltip: widget.isExpanded ? 'Collapse Sidebar' : 'Expand Sidebar',
+                ),
+              )
+            : Center(
+                key: const ValueKey('collapsed'),
+                child: Container(
+                  width: 50,
+                  height: 50,
+                  decoration: const BoxDecoration(
+                    shape: BoxShape.circle,
+                    gradient: AppColors.primaryGradient,
+                  ),
+                  child: IconButton(
+                    onPressed: widget.onToggle,
+                    icon: AnimatedRotation(
+                      turns: widget.isExpanded ? 0.5 : 0,
+                      duration: AppConstants.animationMedium,
+                      child: Icon(
+                        Icons.menu,
+                        color: AppColors.textPrimary,
+                      ),
+                    ),
+                    tooltip: widget.isExpanded ? 'Collapse Sidebar' : 'Expand Sidebar',
+                  ),
+                ),
+              ),
       ),
     ).animate().slideX(
       begin: -0.5,
@@ -131,59 +165,82 @@ class _SidebarState extends ConsumerState<Sidebar> {
     return Tooltip(
       message: widget.isExpanded ? '' : module.name,
       child: Container(
-        decoration: isSelected 
+        decoration: (isSelected && widget.isExpanded)
             ? AppStyles.neonCardDecoration 
-            : BoxDecoration(
-                color: AppColors.surfaceDark.withOpacity(0.3),
-                borderRadius: BorderRadius.circular(AppConstants.radiusLarge),
-                border: Border.all(
-                  color: AppColors.divider.withOpacity(0.3),
-                  width: 1,
+            : widget.isExpanded
+                ? BoxDecoration(
+                    color: AppColors.surfaceDark.withOpacity(0.3),
+                    borderRadius: BorderRadius.circular(AppConstants.radiusLarge),
+                    border: Border.all(
+                      color: AppColors.divider.withOpacity(0.3),
+                      width: 1,
+                    ),
+                  )
+                : const BoxDecoration(
+                    shape: BoxShape.circle, // 缩起状态使用完美圆形
+                    color: Color.fromRGBO(255, 255, 255, 0.05), // 半透明背景
+                  ),
+        child: widget.isExpanded
+          ? // 展开状态 - 使用正常布局
+            Material(
+                color: Colors.transparent,
+                child: InkWell(
+                  onTap: isEnabled ? () => _onGameModuleSelected(module) : null,
+                  borderRadius: BorderRadius.circular(AppConstants.radiusLarge),
+                  child: Container(
+                    padding: const EdgeInsets.all(AppConstants.paddingMedium),
+                    child: Row(
+                      children: [
+                        // 游戏图标
+                        _buildGameIcon(module, isEnabled, isSelected),
+                        
+                        const SizedBox(width: AppConstants.paddingMedium),
+                        Expanded(
+                          child: _buildGameInfo(module, isEnabled),
+                        ),
+                        
+                        // 状态指示器
+                        if (!isEnabled)
+                          Icon(
+                            Icons.lock_outline,
+                            color: AppColors.textDisabled,
+                            size: 16,
+                          ),
+                        
+                        // 选中指示器
+                        if (isSelected)
+                          Container(
+                            width: 4,
+                            height: 20,
+                            decoration: BoxDecoration(
+                              gradient: AppColors.primaryGradient,
+                              borderRadius: BorderRadius.circular(2),
+                            ),
+                          ),
+                      ],
+                    ),
+                  ),
+                ),
+              )
+          : // 缩起状态 - 使用完美圆形布局
+            Material(
+                color: Colors.transparent,
+                child: InkWell(
+                  onTap: isEnabled ? () => _onGameModuleSelected(module) : null,
+                  borderRadius: BorderRadius.circular(28), // 匹配圆形图标
+                  child: Container(
+                    // 在缩起状态下移除padding，使图标能够真正居中
+                    padding: EdgeInsets.zero,
+                    constraints: const BoxConstraints(
+                      minHeight: 56,
+                      minWidth: 56,
+                    ),
+                    child: Center(
+                      child: _buildCollapsedGameIcon(module, isEnabled, isSelected),
+                    ),
+                  ),
                 ),
               ),
-        child: Material(
-          color: Colors.transparent,
-          child: InkWell(
-            onTap: isEnabled ? () => _onGameModuleSelected(module) : null,
-            borderRadius: BorderRadius.circular(AppConstants.radiusLarge),
-            child: Container(
-              padding: const EdgeInsets.all(AppConstants.paddingMedium),
-              child: Row(
-                children: [
-                  // 游戏图标
-                  _buildGameIcon(module, isEnabled, isSelected),
-                  
-                  // 游戏名称（仅在展开时显示）
-                  if (widget.isExpanded) ...[
-                    const SizedBox(width: AppConstants.paddingMedium),
-                    Expanded(
-                      child: _buildGameInfo(module, isEnabled),
-                    ),
-                    
-                    // 状态指示器
-                    if (!isEnabled)
-                      Icon(
-                        Icons.lock_outline,
-                        color: AppColors.textDisabled,
-                        size: 16,
-                      ),
-                    
-                    // 选中指示器
-                    if (isSelected)
-                      Container(
-                        width: 4,
-                        height: 20,
-                        decoration: BoxDecoration(
-                          gradient: AppColors.primaryGradient,
-                          borderRadius: BorderRadius.circular(2),
-                        ),
-                      ),
-                  ],
-                ],
-              ),
-            ),
-          ),
-        ),
       ).animate().slideX(
         begin: widget.isExpanded ? 0.5 : 0.3,
         delay: Duration(milliseconds: 200 + (index * 100)),
@@ -197,7 +254,9 @@ class _SidebarState extends ConsumerState<Sidebar> {
   }
 
   Widget _buildGameIcon(GameModule module, bool isEnabled, bool isSelected) {
-    return Container(
+    return AnimatedContainer(
+      duration: AppConstants.animationMedium,
+      curve: Curves.easeInOut,
       width: 40,
       height: 40,
       decoration: BoxDecoration(
@@ -218,6 +277,34 @@ class _SidebarState extends ConsumerState<Sidebar> {
         _getGameIcon(module.id),
         color: isEnabled ? AppColors.textPrimary : AppColors.textDisabled,
         size: 22,
+      ),
+    );
+  }
+
+  Widget _buildCollapsedGameIcon(GameModule module, bool isEnabled, bool isSelected) {
+    return AnimatedContainer(
+      duration: AppConstants.animationMedium,
+      curve: Curves.easeInOut,
+      width: 56, // 更大的圆形按钮
+      height: 56, // 更大的圆形按钮
+      decoration: BoxDecoration(
+        shape: BoxShape.circle, // 完美圆形
+        gradient: isEnabled 
+            ? (isSelected ? AppColors.primaryGradient : AppColors.secondaryGradient)
+            : null,
+        color: !isEnabled ? AppColors.textDisabled.withOpacity(0.3) : null,
+        boxShadow: isSelected && isEnabled ? [
+          BoxShadow(
+            color: AppColors.primary.withOpacity(0.4),
+            blurRadius: 12,
+            spreadRadius: 2,
+          ),
+        ] : null,
+      ),
+      child: Icon(
+        _getGameIcon(module.id),
+        color: isEnabled ? AppColors.textPrimary : AppColors.textDisabled,
+        size: 28, // 更大的图标
       ),
     );
   }
@@ -412,11 +499,11 @@ class _SidebarState extends ConsumerState<Sidebar> {
       // 收起状态只显示状态指示器
       return Center(
         child: Container(
-          width: 40,
-          height: 40,
+          width: 50,
+          height: 50,
           decoration: BoxDecoration(
             gradient: AppColors.secondaryGradient,
-            borderRadius: BorderRadius.circular(20),
+            borderRadius: BorderRadius.circular(25),
             boxShadow: [
               BoxShadow(
                 color: AppColors.secondary.withOpacity(0.3),
@@ -430,17 +517,17 @@ class _SidebarState extends ConsumerState<Sidebar> {
               Center(
                 child: currentUser?.avatarUrl != null
                     ? ClipRRect(
-                        borderRadius: BorderRadius.circular(20),
+                        borderRadius: BorderRadius.circular(25),
                         child: Image.network(
                           currentUser!.avatarUrl!,
-                          width: 40,
-                          height: 40,
+                          width: 50,
+                          height: 50,
                           fit: BoxFit.cover,
                           errorBuilder: (context, error, stackTrace) {
                             return const Icon(
                               Icons.person,
                               color: AppColors.textPrimary,
-                              size: 20,
+                              size: 24,
                             );
                           },
                         ),
@@ -448,7 +535,7 @@ class _SidebarState extends ConsumerState<Sidebar> {
                     : const Icon(
                         Icons.person,
                         color: AppColors.textPrimary,
-                        size: 20,
+                        size: 24,
                       ),
               ),
               Positioned(
@@ -476,22 +563,52 @@ class _SidebarState extends ConsumerState<Sidebar> {
     required String tooltip,
     required VoidCallback onTap,
   }) {
-    return SizedBox(
-      width: double.infinity,
-      child: Container(
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(AppConstants.radiusMedium),
-          gradient: AppColors.primaryGradient.withOpacity(0.1),
-        ),
-        child: IconButton(
-          onPressed: onTap,
-          icon: Icon(
-            icon,
-            color: AppColors.textSecondary,
-          ),
-          tooltip: tooltip,
-        ),
-      ),
+    return AnimatedSwitcher(
+      duration: AppConstants.animationMedium,
+      transitionBuilder: (child, animation) {
+        return ScaleTransition(
+          scale: animation,
+          child: child,
+        );
+      },
+      child: widget.isExpanded
+          ? SizedBox(
+              key: const ValueKey('expanded'),
+              width: double.infinity,
+              child: Container(
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(AppConstants.radiusMedium),
+                  gradient: AppColors.primaryGradient.withOpacity(0.1),
+                ),
+                child: IconButton(
+                  onPressed: onTap,
+                  icon: Icon(
+                    icon,
+                    color: AppColors.textSecondary,
+                  ),
+                  tooltip: tooltip,
+                ),
+              ),
+            )
+          : Center(
+              key: const ValueKey('collapsed'),
+              child: Container(
+                width: 50,
+                height: 50,
+                decoration: const BoxDecoration(
+                  shape: BoxShape.circle,
+                  gradient: AppColors.primaryGradient,
+                ),
+                child: IconButton(
+                  onPressed: onTap,
+                  icon: Icon(
+                    icon,
+                    color: AppColors.textSecondary,
+                  ),
+                  tooltip: tooltip,
+                ),
+              ),
+            ),
     );
   }
 
@@ -504,7 +621,8 @@ class _SidebarState extends ConsumerState<Sidebar> {
             width: 40,
             height: 40,
             decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(20),
+              shape: widget.isExpanded ? BoxShape.rectangle : BoxShape.circle,
+              borderRadius: widget.isExpanded ? BorderRadius.circular(20) : null,
               gradient: AppColors.primaryGradient,
             ),
             child: const CircularProgressIndicator(
@@ -542,8 +660,9 @@ class _SidebarState extends ConsumerState<Sidebar> {
             width: 50,
             height: 50,
             decoration: BoxDecoration(
+              shape: widget.isExpanded ? BoxShape.rectangle : BoxShape.circle,
+              borderRadius: widget.isExpanded ? BorderRadius.circular(25) : null,
               color: AppColors.error.withOpacity(0.1),
-              borderRadius: BorderRadius.circular(25),
               border: Border.all(
                 color: AppColors.error.withOpacity(0.3),
                 width: 2,
